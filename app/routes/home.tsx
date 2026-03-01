@@ -1,16 +1,23 @@
+import { useEffect } from "react";
+import { useNavigate } from "react-router";
 import type { Route } from "./+types/home";
-import styles from "./home.module.css";
 
 export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Empty Template" },
+    { title: "VM Control Web" },
     {
       name: "description",
-      content: "A welcoming empty template ready for content generation",
+      content: "Professional VM management interface for Windows VMs on Ubuntu",
     },
   ];
 }
 
 export default function Home() {
-  return <main className={styles.home}>I'm an empty template.</main>;
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    navigate("/login");
+  }, [navigate]);
+
+  return null;
 }
